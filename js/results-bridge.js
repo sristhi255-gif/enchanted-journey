@@ -1,0 +1,1 @@
+document.getElementById('result-house').textContent=Magic.load('house','Hogwarts');document.getElementById('result-score').textContent=Magic.load('score',0)+' / 5';document.getElementById('result-spell').textContent='Your spell: '+Magic.load('spell','A little everyday magic')+'. Your invitation awaits!';

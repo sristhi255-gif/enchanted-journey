@@ -1,0 +1,2 @@
+// Entrance page effects
+const seal=document.querySelector('.wax');if(seal){seal.animate([{transform:'rotate(-8deg) scale(.95)'},{transform:'rotate(8deg) scale(1.05)'},{transform:'rotate(0) scale(1)'}],{duration:1800,iterations:Infinity,direction:'alternate'});}

@@ -1,1 +1,2 @@
-
+// Shared helpers and local progress storage
+const Magic = { save(key,value){try{localStorage.setItem('pree_'+key,JSON.stringify(value))}catch(e){}}, load(key,fallback){try{const v=localStorage.getItem('pree_'+key);return v?JSON.parse(v):fallback}catch(e){return fallback}} };
