@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+:root {
+  --gold: #d7b66a;
+  --pale: #f0dfb5;
+  --ink: #090b16;
+  --panel: #121629;
+  --muted: #aaa9b4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f6f0e4;
+  background: radial-gradient(ellipse at 50% 0%, #26304a 0, #111629 42%, #080a13 100%);
+  font-family: 'Crimson Text', Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image: radial-gradient(#fff 1px, transparent 1px), radial-gradient(#d7b66a 1px, transparent 1px);
+  background-size: 83px 83px, 137px 137px;
+  background-position: 0 0, 40px 55px;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 92%);
+  min-height: 100vh;
+  margin: auto;
+  padding: 70px 18px 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero { min-height: 100svh; }
+
+.crest {
+  font-size: 48px;
+  color: var(--gold);
+  text-shadow: 0 0 25px #d7b66a;
+}
+
+.eyebrow, .gold-label {
+  font: 500 11px/1.8 Cinzel, serif;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+h1 {
+  font: 500 clamp(42px, 8vw, 78px)/1.12 Cinzel, serif;
+  letter-spacing: 1px;
+  margin: 18px 0;
+  color: #f6edda;
+  text-shadow: 0 5px 30px #000;
+}
+
+h1 em {
+  font-family: 'Crimson Text', serif;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+h2 {
+  font: 500 clamp(22px, 4vw, 32px) Cinzel, serif;
+  color: var(--pale);
+}
+
+.lead {
+  font-size: 22px;
+  color: #d0c9bd;
+  line-height: 1.5;
+}
+
+.muted { color: var(--muted); font-size: 16px; }
+
+.wax, .seal {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 24px auto;
+  background: radial-gradient(circle at 30% 25%, #a94c3e, #5a151e 70%);
+  border: 3px solid #c58a54;
+  color: #f3d7a0;
+  font: 600 34px Cinzel, serif;
+  box-shadow: 0 0 30px #a94c3e55;
+}
+
+.btn {
+  display: inline-block;
+  margin: 22px 0 0;
+  padding: 15px 27px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(120deg, #4a3824, #211c22);
+  color: #f6e4b5;
+  text-decoration: none;
+  font: 500 12px Cinzel, serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px #d7b66a44;
+}
+
+.btn:disabled, .disabled {
+  opacity: .4;
+  pointer-events: none;
+}
+
+.houses {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin: 25px 0;
+}
+
+.house {
+  min-height: 155px;
+  padding: 18px 8px;
+  background: #141a2c;
+  border: 1px solid #4b4d5c;
+  color: #f5ead3;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-family: inherit;
+}
+
+.house b { font-size: 32px; }
+.house strong { font: 600 13px Cinzel, serif; }
+.house small { color: #c3bdaf; }
+
+.house.selected {
+  outline: 2px solid var(--gold);
+  background: #28243a;
+  box-shadow: 0 0 24px #d7b66a33;
+}
+
+.gryff { border-top: 3px solid #a54a36; }
+.sly { border-top: 3px solid #477d68; }
+.raven { border-top: 3px solid #5879a8; }
+.huff { border-top: 3px solid #b28b43; }
+
+.notice {
+  min-height: 26px;
+  color: var(--gold);
+  font-style: italic;
+  font-size: 19px;
+}
+
+.panel {
+  width: min(620px, 100%);
+  padding: 28px 24px;
+  margin: 20px 0;
+  background: linear-gradient(145deg, #171e33dd, #0d1222ee);
+  border: 1px solid #6d6048;
+  box-shadow: 0 15px 55px #0008;
+}
+
+.panel h2 { line-height: 1.4; }
+
+.answers { display: grid; gap: 10px; }
+
+.answer, .spell {
+  padding: 12px 16px;
+  background: #202940;
+  border: 1px solid #596176;
+  color: #f6f0e4;
+  font: 18px 'Crimson Text', serif;
+  cursor: pointer;
+}
+
+.answer:hover, .answer.chosen, .spell:hover {
+  border-color: var(--gold);
+  background: #333047;
+}
+
+.progress {
+  width: min(620px, 100%);
+  height: 5px;
+  background: #30364a;
+  margin: 15px 0;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: .3s;
+}
+
+.duel-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 22px;
+}
+
+.wizard {
+  font-size: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wizard small {
+  font: 10px Cinzel, serif;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.vs { color: var(--gold); font: 16px Cinzel, serif; }
+
+.spell-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spell { font-size: 16px; }
+
+.big-star { font-size: 52px; color: var(--gold); }
+
+.score-panel { max-width: 480px; }
+.score-panel h2 { margin: 6px 0 18px; }
+
+.invite-bg {
+  background: radial-gradient(ellipse at 50% 30%, #27314a, #0c1020 65%, #070910);
+}
+
+.invitation { max-width: 760px; }
+.invitation h1 { font-size: clamp(38px, 7vw, 68px); }
+
+.ornament {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 12px;
+}
+
+.invite-details {
+  width: min(470px, 100%);
+  margin: 20px 0;
+  padding: 14px 22px;
+  border-top: 1px solid #6d6048;
+  border-bottom: 1px solid #6d6048;
+  text-align: left;
+  color: #e3d9c5;
+  font-size: 18px;
+}
+
+.invite-details p { margin: 9px 0; }
+.tiny { font-size: 12px; color: #999; margin-top: 30px; }
+
+@media (max-width: 650px) {
+  .screen { padding-top: 48px; }
+  .houses { grid-template-columns: repeat(2, 1fr); }
+  .house { min-height: 135px; }
+  .eyebrow { letter-spacing: 2px; }
+  .panel { padding: 22px 16px; }
+  .duel-arena { gap: 16px; }
+  .wizard { font-size: 42px; }
+}
