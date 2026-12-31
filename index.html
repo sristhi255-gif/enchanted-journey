@@ -318,7 +318,7 @@ function toggleMusic(){
  }
  if(audio.paused){
   audio.play().then(()=>document.getElementById('music').textContent='♫ MUSIC: ON')
-  .catch(()=>alert('Music file abhi upload nahi hui. Baad mein music folder mein add karenge.'));
+  .catch((error)=>alert('Music error: '+error.message));
  }else{
   audio.pause();document.getElementById('music').textContent='♫ MUSIC: OFF';
  }
